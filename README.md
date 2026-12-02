@@ -63,6 +63,14 @@ cd frontend && npm install && npm run dev
 cd frontend && npm run test:e2e
 ```
 
+## Paper tracking (Phase 8)
+
+`POST /api/v1/paper/positions` fills a stored buy from later daily bars with the same slippage and charges as a backtest. It writes a paper outcome and does not edit the recommendation. Paper losses feed the drawdown pause and, for an intraday idea, the daily-loss limit. Nothing in this path calls a broker.
+
+## Notifications (Phase 9)
+
+A `NO_TRADE` decision is not queued. The same event inside an hour is stored once. Delivery retries and, after three failures, the in-app feed shows `FAILED`. Telegram send is refused unless the chat id is the configured owner. Quiet hours are 22:00–07:00 IST.
+
 ## Tests
 
 ```bash
