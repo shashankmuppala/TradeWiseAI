@@ -105,4 +105,12 @@ class ArchitectureTest {
     void modulesHaveNoCycles() {
         slices().matching("com.tradewise.(*)..").should().beFreeOfCycles().check(CLASSES);
     }
+
+    @Test
+    void paperFillsDoNotCallBrokers() {
+        noClasses().that().resideInAPackage("com.tradewise.paper..")
+                .should().dependOnClassesThat().resideInAnyPackage(
+                        "com.tradewise.marketdata.adapter..", "java.net.http..", "org.springframework.web.client..")
+                .check(CLASSES);
+    }
 }
