@@ -23,6 +23,7 @@
         <bucket4j.version>8.23.0</bucket4j.version>
         <resilience4j.version>2.3.0</resilience4j.version>
         <wiremock.version>3.13.2</wiremock.version>
+        <ta4j.version>0.22.6</ta4j.version>
     </properties>
 
     <dependencies>
@@ -82,6 +83,11 @@
             <groupId>io.github.resilience4j</groupId>
             <artifactId>resilience4j-circuitbreaker</artifactId>
             <version>${resilience4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.ta4j</groupId>
+            <artifactId>ta4j-core</artifactId>
+            <version>${ta4j.version}</version>
         </dependency>
         <dependency>
             <groupId>org.wiremock</groupId>

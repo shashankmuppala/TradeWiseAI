@@ -38,6 +38,10 @@ Live calls to Angel One stay off until you set `TRADEWISE_ANGELONE_ALLOW_LOGIN=t
 
 Prometheus is at <http://127.0.0.1:9090> and Grafana at <http://127.0.0.1:3000> (`docker compose -f deploy/compose.yaml --env-file .env up -d`). Set the same `TRADEWISE_METRICS_TOKEN` in `.env` and restart the app so Prometheus can scrape `/actuator/prometheus`. Without that token, metrics stay behind your login. The ingestion dashboard is provisioned as "TradeWise ingestion". Continuous aggregates are deferred until minute bars exist (Phase 13); daily and hourly bars are stored directly. Five years of NIFTY 50 history is not loaded until Angel One login is allowed on a network that does not intercept the broker.
 
+## Analysis (Phase 3)
+
+`GET /api/v1/instruments/{id}/indicators`, `/patterns`, and `/structure` require a login. They read stored bars and apply corporate-action factors in memory. There is no dashboard page for them yet.
+
 ## Tests
 
 ```bash
