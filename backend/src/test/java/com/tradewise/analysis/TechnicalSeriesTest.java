@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class TechnicalSeriesTest {
+public class TechnicalSeriesTest {
 
     @Test
     void smaMatchesTheHandAverage() {
@@ -154,11 +154,11 @@ class TechnicalSeriesTest {
         return values;
     }
 
-    static List<PriceBar> walk(int count) {
+    public static List<PriceBar> walk(int count) {
         return walk(count, 1);
     }
 
-    static List<PriceBar> walk(int count, int seed) {
+    public static List<PriceBar> walk(int count, int seed) {
         List<PriceBar> bars = new ArrayList<>();
         double price = 100;
         for (int i = 0; i < count; i++) {
@@ -170,7 +170,7 @@ class TechnicalSeriesTest {
         return bars;
     }
 
-    static PriceBar bar(int day, double open, double high, double low, double close, double volume) {
+    public static PriceBar bar(int day, double open, double high, double low, double close, double volume) {
         return new PriceBar(Instant.parse("2020-01-01T03:30:00Z").plus(Duration.ofDays(day)), open, high, low, close, volume);
     }
 }

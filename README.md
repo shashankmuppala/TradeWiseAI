@@ -46,6 +46,10 @@ Prometheus is at <http://127.0.0.1:9090> and Grafana at <http://127.0.0.1:3000> 
 
 The risk engine sizes paper ideas and can reject them. A high score does not override a failed check. Policy and cost-schedule rows are append-only. Charge rates are illustrative until you verify them against a contract note.
 
+## Strategy scan (Phase 5)
+
+`POST /api/v1/scans` evaluates long-term or swing setups and stores one append-only recommendation per instrument. A blocked result is `NO_TRADE` with a reason such as `DATA_GAP`, `DATA_STALE`, `DATA_QUALITY_BLOCK`, `NO_SETUP`, `TARGET_BLOCKED`, or a `RISK_*` code from the risk engine. Technical-only mode never reads fundamentals; a buy in that mode is capped at 60 and labelled `TECHNICAL_ONLY_NO_FUNDAMENTALS`. The end-of-day scheduler stays off unless `tradewise.scan.enabled=true`, so starting the app does not write a scan.
+
 ## Tests
 
 ```bash

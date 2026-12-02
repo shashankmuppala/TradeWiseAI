@@ -17,7 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 /** Loads stored bars and applies corporate-action factors in memory. Raw rows are not rewritten. */
 @Component
-class CandleSeriesReader {
+public class CandleSeriesReader {
 
     private final JdbcClient jdbc;
 
@@ -25,7 +25,7 @@ class CandleSeriesReader {
         this.jdbc = jdbc;
     }
 
-    List<PriceBar> load(long instrumentId, Interval interval, Instant asOf, boolean adjusted) {
+    public List<PriceBar> load(long instrumentId, Interval interval, Instant asOf, boolean adjusted) {
         if (!exists(instrumentId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Unknown instrument");
         }
