@@ -75,6 +75,10 @@ A `NO_TRADE` decision is not queued. The same event inside an hour is stored onc
 
 AI explanations are off. `Explainer.disabled()` returns the stored decision, reasons, and levels, and it does not call a model. A draft that mentions a price absent from the snapshot is rejected, injected instructions in news do not replace the decision, and a daily call cap stops further drafts. No hosted model is configured.
 
+## Fundamentals (Phase 11)
+
+`GET /api/v1/instruments/{id}/fundamentals` returns a fact only when `published_at` is on or before the requested time. A missing fact is `UNAVAILABLE`, and bank inventory days are not treated as zero. The sample file `backend/src/main/resources/fundamentals/sample.csv` is not a licensed feed and is not loaded into the database at startup.
+
 ## Tests
 
 ```bash
