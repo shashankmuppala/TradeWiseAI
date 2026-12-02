@@ -21,9 +21,9 @@ Versions were checked in December 2026. Where a version is marked "pin at Phase 
 | Redis | Include | 7.x/8.x (pin at Phase 1) | Live quote cache, distributed rate-limit buckets, short-lived caches. Not a source of truth. |
 | ta4j | Include | ta4j-core 0.22.6 | Last line supporting Java 21. 0.22.7+ requires Java 25. Provides SMA, EMA, RSI, MACD, ATR, ADX, Bollinger, VWAP and rule/backtest primitives. |
 | Custom indicators | Include | — | Candlestick confirmation, causal swing points, S/R zones, session VWAP edge cases, volume profile. |
-| Resilience4j | Include | 2.x (pin) | Retry, circuit breaker, time limiter for provider adapters. |
-| Bucket4j | Include | 8.x (pin) | Token-bucket rate limiting with Redis backend. |
-| ShedLock | Include | 6.x (pin) | Prevent duplicate scheduled jobs after restart. |
+| Resilience4j | Include | 2.3.0 | Retry and circuit breaker around provider calls. Session errors are not retried. |
+| Bucket4j | Include | 8.23.0 (`bucket4j_jdk17-core`) | In-process token bucket. One local process does not need the Redis backend. |
+| ShedLock | Defer | 6.x | Add when scheduled ingestion jobs run. Backfill is request-driven for now. |
 | Angel One SmartAPI Java client | Evaluate in Phase 2 | 2.2.0 | Official client; may lag the HTTP API. Adapter can call HTTP directly if the SDK is stale. |
 | React | Include | current stable major (pin at Phase 7) | Required; ecosystem fit. |
 | TypeScript | Include | 5.x (pin) | Type safety for API DTOs. |
@@ -32,8 +32,8 @@ Versions were checked in December 2026. Where a version is marked "pin at Phase 
 | TanStack Query | Include | 5.x (pin) | Server-state caching and refetch for the dashboard. |
 | OpenAPI (springdoc) | Include | version compatible with Boot 4.1 (pin) | Generated API docs and TypeScript client generation. |
 | Micrometer | Include | via Boot | Metrics and observation API. |
-| Prometheus | Include (Phase 2+) | pinned image | Local metrics store. |
-| Grafana | Include (Phase 2+) | pinned image | Dashboards for ingestion and scans. |
+| Prometheus | Include (Phase 2+) | prom/prometheus:v3.16.0-busybox | Local metrics store. Scrapes the app with a bearer token. |
+| Grafana | Include (Phase 2+) | grafana/grafana:13.3.2 | Ingestion dashboard, bound to 127.0.0.1:3000. |
 | Spring AI | Defer to Phase 10 | 2.0.x (matches Boot 4.1) | Useful abstraction over LLM providers, structured output; only valuable once grounded snapshots exist. |
 | Kafka | Exclude | — | One producer, one consumer, one process. An outbox table and scheduled worker meet the need. |
 | Microservices / Kubernetes | Exclude | — | No team or scaling boundary. |
@@ -42,7 +42,7 @@ Versions were checked in December 2026. Where a version is marked "pin at Phase 
 | Mockito | Include | via Boot | Collaborator mocking at adapter boundaries. |
 | AssertJ | Include | via Boot | Fluent assertions. |
 | Testcontainers | Include | via Boot BOM | Real Postgres+Timescale and Redis in integration tests. |
-| WireMock | Include | 3.x (pin) | Contract tests for provider adapters with recorded responses. |
+| WireMock | Include | 3.13.2 standalone | Contract tests. The standalone jar is used because its embedded server clashes with Spring Boot 4's servlet stack otherwise. |
 | ArchUnit | Include | 1.x (pin) | Enforce package boundaries and the no-order-placement rule. |
 | jqwik | Include | 1.x (pin) | Property-based tests for risk sizing and indicator invariants. |
 | Vitest + Testing Library + Playwright | Include (Phase 7) | pin | Frontend unit and end-to-end tests. |

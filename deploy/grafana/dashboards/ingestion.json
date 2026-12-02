@@ -1,0 +1,44 @@
+{
+  "uid": "tradewise-ingestion",
+  "title": "TradeWise ingestion",
+  "timezone": "Asia/Kolkata",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "App up",
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "up{job=\"tradewise\"}", "refId": "A" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Bars written",
+      "gridPos": { "h": 8, "w": 10, "x": 4, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "increase(tradewise_backfill_bars_total[15m])", "refId": "A" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Backfill chunks",
+      "gridPos": { "h": 8, "w": 10, "x": 14, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "increase(tradewise_backfill_chunks_total[15m])", "refId": "A", "legendFormat": "{{outcome}}" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP requests",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (uri, status) (rate(http_server_requests_seconds_count{job=\"tradewise\"}[5m]))", "refId": "A" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "JVM memory",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (area) (jvm_memory_used_bytes{job=\"tradewise\"})", "refId": "A" }]
+    }
+  ]
+}

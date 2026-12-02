@@ -32,6 +32,12 @@ Personal, local-only stock analysis and decision-support tool for NSE/BSE. It ne
 
    Health check: <http://127.0.0.1:8080/actuator/health>
 
+## Market data (Phase 2)
+
+Live calls to Angel One stay off until you set `TRADEWISE_ANGELONE_ALLOW_LOGIN=true`. Leave it false on a network that intercepts `angelone.in` (a Fortinet certificate was observed on this machine). Broker secrets, if you store them, are encrypted with `TRADEWISE_MASTER_KEY` (`openssl rand -base64 32`).
+
+Prometheus is at <http://127.0.0.1:9090> and Grafana at <http://127.0.0.1:3000> (`docker compose -f deploy/compose.yaml --env-file .env up -d`). Set the same `TRADEWISE_METRICS_TOKEN` in `.env` and restart the app so Prometheus can scrape `/actuator/prometheus`. Without that token, metrics stay behind your login. The ingestion dashboard is provisioned as "TradeWise ingestion". Continuous aggregates are deferred until minute bars exist (Phase 13); daily and hourly bars are stored directly. Five years of NIFTY 50 history is not loaded until Angel One login is allowed on a network that does not intercept the broker.
+
 ## Tests
 
 ```bash

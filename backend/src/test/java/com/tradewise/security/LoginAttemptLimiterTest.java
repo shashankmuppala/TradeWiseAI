@@ -11,7 +11,7 @@ class LoginAttemptLimiterTest {
 
     private final MutableClock clock = new MutableClock(Instant.parse("2026-12-02T04:00:00Z"));
     private final LoginAttemptLimiter limiter = new LoginAttemptLimiter(clock, new SecurityProperties(
-            new SecurityProperties.Login(5, Duration.ofMinutes(15)), new SecurityProperties.Bootstrap(null, null)));
+            new SecurityProperties.Login(5, Duration.ofMinutes(15)), new SecurityProperties.Bootstrap(null, null), ""));
 
     @Test
     void allowsAttemptsBelowTheLimit() {

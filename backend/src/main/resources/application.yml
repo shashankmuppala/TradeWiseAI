@@ -54,3 +54,13 @@ tradewise:
     bootstrap:
       username: ${TRADEWISE_BOOTSTRAP_USERNAME:}
       password: ${TRADEWISE_BOOTSTRAP_PASSWORD:}
+    metrics-token: ${TRADEWISE_METRICS_TOKEN:}
+  crypto:
+    master-key: ${TRADEWISE_MASTER_KEY:}
+  marketdata:
+    angelone:
+      allow-login: ${TRADEWISE_ANGELONE_ALLOW_LOGIN:false}
+      auto-login: false
+      api-key: ${TRADEWISE_ANGELONE_API_KEY:}
+      client-code: ${TRADEWISE_ANGELONE_CLIENT_CODE:}
+      pin: ${TRADEWISE_ANGELONE_PIN:}
