@@ -50,6 +50,10 @@ The risk engine sizes paper ideas and can reject them. A high score does not ove
 
 `POST /api/v1/scans` evaluates long-term or swing setups and stores one append-only recommendation per instrument. A blocked result is `NO_TRADE` with a reason such as `DATA_GAP`, `DATA_STALE`, `DATA_QUALITY_BLOCK`, `NO_SETUP`, `TARGET_BLOCKED`, or a `RISK_*` code from the risk engine. Technical-only mode never reads fundamentals; a buy in that mode is capped at 60 and labelled `TECHNICAL_ONLY_NO_FUNDAMENTALS`. The end-of-day scheduler stays off unless `tradewise.scan.enabled=true`, so starting the app does not write a scan.
 
+## Backtest (Phase 6)
+
+`POST /api/v1/backtests` runs a long-only simulation on stored daily bars. A signal fills on a later bar; reading a bar from the future throws. The HTML report at `/api/v1/backtests/{id}/report` names the cost schedule (`illustrative-2026-12-02`, unverified), slippage at 0.5×, 1×, 2× and 3×, and the survivorship warning for a universe of today's constituents. These runs are not a claim that the swing or long-term rules make money. A report on real NIFTY 50 history still needs a market-data download.
+
 ## Tests
 
 ```bash
