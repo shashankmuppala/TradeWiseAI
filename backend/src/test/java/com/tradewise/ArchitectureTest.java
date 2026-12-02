@@ -43,7 +43,8 @@ class ArchitectureTest {
     @Test
     void riskIsIndependentOfAi() {
         noClasses().that().resideInAPackage("com.tradewise.risk..")
-                .should().dependOnClassesThat().resideInAPackage("com.tradewise.ai..")
+                .should().dependOnClassesThat().resideInAnyPackage(
+                        "com.tradewise.ai..", "com.tradewise.strategy..", "com.tradewise.recommendation..")
                 .allowEmptyShould(true)
                 .check(CLASSES);
     }

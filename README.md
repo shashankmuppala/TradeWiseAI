@@ -42,6 +42,10 @@ Prometheus is at <http://127.0.0.1:9090> and Grafana at <http://127.0.0.1:3000> 
 
 `GET /api/v1/instruments/{id}/indicators`, `/patterns`, and `/structure` require a login. They read stored bars and apply corporate-action factors in memory. There is no dashboard page for them yet.
 
+## Risk (Phase 4)
+
+The risk engine sizes paper ideas and can reject them. A high score does not override a failed check. Policy and cost-schedule rows are append-only. Charge rates are illustrative until you verify them against a contract note.
+
 ## Tests
 
 ```bash
