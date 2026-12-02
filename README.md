@@ -71,6 +71,10 @@ cd frontend && npm run test:e2e
 
 A `NO_TRADE` decision is not queued. The same event inside an hour is stored once. Delivery retries and, after three failures, the in-app feed shows `FAILED`. Telegram send is refused unless the chat id is the configured owner. Quiet hours are 22:00–07:00 IST.
 
+## Explanations (Phase 10)
+
+AI explanations are off. `Explainer.disabled()` returns the stored decision, reasons, and levels, and it does not call a model. A draft that mentions a price absent from the snapshot is rejected, injected instructions in news do not replace the decision, and a daily call cap stops further drafts. No hosted model is configured.
+
 ## Tests
 
 ```bash
