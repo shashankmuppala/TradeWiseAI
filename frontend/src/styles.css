@@ -1,0 +1,53 @@
+:root {
+  color: #1c1917;
+  background: #f6f3ee;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+button, input, a { font: inherit; }
+
+.app { max-width: 960px; margin: 0 auto; padding: 1rem 1rem 5rem; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+nav a { color: #1d4e4a; }
+
+.badge, .disclaimer {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  padding: 0.4rem 0.6rem;
+}
+
+.disclaimer {
+  margin-top: 2rem;
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+.card, form {
+  background: white;
+  border: 1px solid #e7e5e4;
+  padding: 0.8rem;
+}
+
+.error { background: #fef2f2; border: 1px solid #fca5a5; padding: 0.6rem; }
+
+.muted { color: #57534e; }
+
+#chart { height: 280px; }
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .top { align-items: flex-start; flex-direction: column; }
+}

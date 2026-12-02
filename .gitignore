@@ -8,6 +8,8 @@ backups/
 target/
 node_modules/
 dist/
+playwright-report/
+test-results/
 
 # IDE and OS
 .idea/

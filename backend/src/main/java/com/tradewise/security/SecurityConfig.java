@@ -50,7 +50,7 @@ class SecurityConfig {
         ProblemResponseWriter problems = new ProblemResponseWriter(jsonMapper);
         http
                 .securityContext(context -> context.securityContextRepository(contextRepository))
-                .csrf(csrf -> csrf.spa())
+                .csrf(csrf -> csrf.spa().ignoringRequestMatchers("/ws/**"))
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()

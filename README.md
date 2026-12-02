@@ -54,6 +54,15 @@ The risk engine sizes paper ideas and can reject them. A high score does not ove
 
 `POST /api/v1/backtests` runs a long-only simulation on stored daily bars. A signal fills on a later bar; reading a bar from the future throws. The HTML report at `/api/v1/backtests/{id}/report` names the cost schedule (`illustrative-2026-12-02`, unverified), slippage at 0.5×, 1×, 2× and 3×, and the survivorship warning for a universe of today's constituents. These runs are not a claim that the swing or long-term rules make money. A report on real NIFTY 50 history still needs a market-data download.
 
+## Dashboard (Phase 7)
+
+The React app lives in `frontend/`. In development, open <http://127.0.0.1:5173/?fixture=sample> to click through with sample data and no database writes. Without that query the app calls the API on port 8080. A strategy stays labelled "not yet validated". Job updates arrive on `/ws/jobs` after login.
+
+```bash
+cd frontend && npm install && npm run dev
+cd frontend && npm run test:e2e
+```
+
 ## Tests
 
 ```bash

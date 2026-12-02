@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: TradeWise API
+  version: 0.7.0
+  description: Local decision-support API. It does not place orders.
+paths:
+  /api/v1/auth/csrf:
+    get:
+      operationId: csrf
+      responses:
+        "200":
+          description: CSRF header
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      responses:
+        "200":
+          description: Current user
+  /api/v1/auth/logout:
+    post:
+      operationId: logout
+      responses:
+        "204":
+          description: Logged out
+  /api/v1/recommendations:
+    get:
+      operationId: recommendations
+      responses:
+        "200":
+          description: Recommendation list
+  /api/v1/backtests:
+    get:
+      operationId: backtests
+      responses:
+        "200":
+          description: Backtest runs
+    post:
+      operationId: startBacktest
+      responses:
+        "202":
+          description: Accepted
+  /api/v1/data/providers:
+    get:
+      operationId: providers
+      responses:
+        "200":
+          description: Provider status
+  /api/v1/data/quality:
+    get:
+      operationId: quality
+      responses:
+        "200":
+          description: Quality issues
