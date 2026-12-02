@@ -79,6 +79,12 @@ AI explanations are off. `Explainer.disabled()` returns the stored decision, rea
 
 `GET /api/v1/instruments/{id}/fundamentals` returns a fact only when `published_at` is on or before the requested time. A missing fact is `UNAVAILABLE`, and bank inventory days are not treated as zero. The sample file `backend/src/main/resources/fundamentals/sample.csv` is not a licensed feed and is not loaded into the database at startup.
 
+## Second market-data provider (Phase 12)
+
+Dhan is a second read-only adapter behind the same port as Angel One and Upstox. It parses historical candles in tests and does not log in or download anything. A close that differs by more than the threshold is reported as `DIVERGED`. Login for Dhan is not implemented. Spring Boot is unchanged.
+
+Intraday (Phase 13) stays deferred.
+
 ## Tests
 
 ```bash

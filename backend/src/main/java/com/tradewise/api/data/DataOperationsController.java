@@ -57,7 +57,8 @@ class DataOperationsController {
         SessionStatus session = angelOne.status();
         return List.of(new ProviderResponse(ProviderKey.ANGEL_ONE.name(), angelOneProperties.allowLogin(),
                 session.active(), session.expiresAt()),
-                new ProviderResponse(ProviderKey.UPSTOX.name(), false, false, null));
+                new ProviderResponse(ProviderKey.UPSTOX.name(), false, false, null),
+                new ProviderResponse(ProviderKey.DHAN.name(), false, false, null));
     }
 
     @PostMapping("/api/v1/data/providers/{provider}/session")
